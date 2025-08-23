@@ -3,10 +3,46 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:Task8_1"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
-
-    </Grid>
+        xmlns:local="clr-namespace:Task8_1"        
+        Title="MainWindow" 
+        Width="550"
+        Height="650"
+        mc:Ignorable="d">
+    <Window.Resources>
+        <local:RubSuffixConverter x:Key="RubSuffixConverter"/>
+        <DataTemplate x:Key="ListBoxTemplate">
+            <Border x:Name="Border" Background="LightBlue" BorderThickness="1" CornerRadius="10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="100"></ColumnDefinition>
+                        <ColumnDefinition Width="100"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"></RowDefinition>
+                        <RowDefinition Height="Auto"></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <TextBlock VerticalAlignment="Top" Margin="10" Grid.Row="0" Grid.Column="1" Text="{Binding ProductName}"/>
+                    <TextBlock VerticalAlignment="Bottom" Margin="10" Grid.Row="0" Grid.Column="1" Text="{Binding ProductPrice, Converter={StaticResource RubSuffixConverter}}"/>
+                    <Image Margin="10" Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" Width="80" Height="80" Source="{Binding ProductImagePath}"/>
+                </Grid>
+            </Border>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding ProductType}">
+                    <DataTrigger.Value>
+                        <local:ProductTypes>Food</local:ProductTypes>
+                    </DataTrigger.Value>
+                    <Setter  TargetName="Border" Property="Background" Value="Lightgreen"/>
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+    </Window.Resources>
+    <StackPanel>
+        <ListBox
+            ItemsSource="{Binding products}"
+            Name="lstBox"
+            Width="400"
+            Margin="10"
+            HorizontalAlignment="Stretch"
+            ItemTemplate="{StaticResource ListBoxTemplate}"/>
+    </StackPanel>
 </Window>
